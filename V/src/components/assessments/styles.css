@@ -1,0 +1,119 @@
+:root {
+  --primary: #6B4DE6;      /* Calming purple */
+  --secondary: #FFB5D8;    /* Soft pink */
+  --success: #4CAF50;      /* Positive green */
+  --warning: #FFC107;      /* Warm yellow */
+  --error: #FF5252;        /* Gentle red */
+  --background: #F8F9FE;   /* Light background */
+  --text: #2C3E50;         /* Readable dark */
+  --text-light: #6C7A89;   /* Secondary text */
+}
+
+.assessment-container {
+  @apply max-w-sm mx-auto p-6 rounded-xl shadow-lg bg-gray-900;
+  width: 400px;
+}
+
+.assessment-title {
+  @apply text-xl font-bold text-center mb-4 text-white;
+}
+
+.assessment-subtitle {
+  @apply text-base text-center mb-4 text-gray-300;
+}
+
+.option-card {
+  @apply w-full p-3 mb-2 rounded-lg border border-gray-700 transition-all duration-200 cursor-pointer;
+  @apply hover:bg-gray-800 hover:border-gray-600;
+  @apply bg-gray-800/50;
+}
+
+.option-card.selected {
+  @apply border-phthalo-green bg-phthalo-green bg-opacity-10;
+  @apply dark:bg-phthalo-green dark:bg-opacity-20 dark:border-phthalo-green;
+}
+
+.option-icon {
+  @apply w-8 h-8 mb-2 text-primary;
+}
+
+.option-label {
+  @apply text-base font-medium text-white flex items-center justify-between;
+}
+
+.option-description {
+  @apply text-sm text-gray-400 mt-1;
+}
+
+.progress-bar {
+  @apply h-1 bg-gray-800 rounded-full overflow-hidden mb-4;
+}
+
+.progress-bar-fill {
+  @apply h-full bg-phthalo-green transition-all duration-300;
+}
+
+.nav-buttons {
+  @apply flex justify-between mt-4;
+}
+
+.nav-button {
+  @apply px-4 py-1.5 rounded-lg font-medium text-sm transition-colors;
+  @apply disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.nav-button.primary {
+  @apply bg-primary text-white hover:bg-opacity-90;
+}
+
+.nav-button.secondary {
+  @apply bg-gray-800 text-gray-300 hover:bg-gray-700;
+}
+
+/* Animations */
+.fade-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.fade-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+.slide-enter {
+  opacity: 0;
+  transform: translateX(30px);
+}
+
+.slide-enter-active {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+/* Fatoom model container */
+.fatoom-container {
+  @apply w-32 h-32 mx-auto mb-4;
+  @apply relative;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 640px) {
+  .assessment-container {
+    @apply w-full max-w-full p-4;
+  }
+
+  .option-card {
+    @apply p-2.5;
+  }
+
+  .nav-buttons {
+    @apply flex-col space-y-2;
+  }
+
+  .nav-button {
+    @apply w-full text-center;
+  }
+} 
